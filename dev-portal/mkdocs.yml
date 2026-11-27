@@ -1,0 +1,70 @@
+site_name: R3X — Developer Docs
+site_description: Engineering architecture, multi-core adapters, Slint UI kit, platform integrations, and CI/CD reference for R3X (Rexy).
+site_url: https://cryals.github.io/rexy-docs/developers/
+repo_url: https://github.com/cryals/rexy-app
+repo_name: cryals/rexy-app
+use_directory_urls: true
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  icon:
+    repo: fontawesome/brands/github
+
+extra_css:
+  - stylesheets/r3x.css
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Overview: index.md
+  - Architecture:
+      - Workspace & Layers: architecture/overview.md
+      - Engine & 10-State FSM: architecture/engine-fsm.md
+      - IPC Protocol: architecture/ipc-protocol.md
+  - Network Cores:
+      - Adapter Contract: cores/adapter-contract.md
+      - Protocol Support Matrix: cores/protocol-matrix.md
+  - UI & Design System: ui/material-3-expressive.md
+  - Platforms:
+      - Windows: platforms/windows.md
+      - Linux: platforms/linux.md
+      - Android: platforms/android.md
+  - Engineering:
+      - Storage & Security: engineering/storage-and-security.md
+      - Testing & CI/CD: engineering/testing-and-ci.md
+      - Licensing: engineering/licensing.md
+      - Contributing: engineering/contributing.md
+  - Portal Hub: https://cryals.github.io/rexy-docs/
+  - User Portal: https://cryals.github.io/rexy-docs/users/

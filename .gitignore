@@ -1,0 +1,5 @@
+site/
+public/
+__pycache__/
+.venv/
+*.pyc

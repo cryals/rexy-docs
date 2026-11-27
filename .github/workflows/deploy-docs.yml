@@ -1,0 +1,62 @@
+name: Deploy Dual-Portal MkDocs to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build User & Developer Portals
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install documentation dependencies
+        run: python -m pip install --no-cache-dir -r requirements.txt
+
+      - name: Build User Portal
+        run: mkdocs build --strict --config-file user-portal/mkdocs.yml --site-dir ../public/users
+
+      - name: Build Developer Portal
+        run: mkdocs build --strict --config-file dev-portal/mkdocs.yml --site-dir ../public/developers
+
+      - name: Assemble root landing page
+        run: |
+          cp landing/index.html public/index.html
+          touch public/.nojekyll
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

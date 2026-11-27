@@ -1,0 +1,64 @@
+site_name: R3X — User Guide
+site_description: End-user documentation for R3X (Rexy), the universal multi-core VPN and proxy client.
+site_url: https://cryals.github.io/rexy-docs/users/
+repo_url: https://github.com/cryals/rexy-app
+repo_name: cryals/rexy-app
+use_directory_urls: true
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  icon:
+    repo: fontawesome/brands/github
+
+extra_css:
+  - stylesheets/r3x.css
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Installation: getting-started/installation.md
+      - Quick Start: getting-started/quick-start.md
+  - Guides:
+      - Subscriptions & Profiles: guides/subscriptions.md
+      - Connection Modes: guides/connection-modes.md
+      - Routing & DNS: guides/routing-and-dns.md
+      - Core Manager: guides/core-manager.md
+      - Diagnostics & Logs: guides/diagnostics-and-logs.md
+  - Security & Privacy: security/privacy-and-security.md
+  - Troubleshooting: support/troubleshooting.md
+  - Portal Hub: https://cryals.github.io/rexy-docs/
+  - Developer Docs: https://cryals.github.io/rexy-docs/developers/

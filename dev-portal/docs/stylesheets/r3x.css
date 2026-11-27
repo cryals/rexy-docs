@@ -1,0 +1,26 @@
+:root, [data-md-color-scheme="slate"] {
+  --md-default-bg-color: #141317;
+  --md-default-fg-color: #E3E2E7;
+  --md-default-fg-color--light: #C9C5D1;
+  --md-primary-fg-color: #201F23;
+  --md-primary-bg-color: #E3E2E7;
+  --md-accent-fg-color: #CAC3DC;
+  --md-code-bg-color: #1C1B1F;
+}
+
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #FCF8FD;
+  --md-default-fg-color: #1C1B1F;
+  --md-primary-fg-color: #4A4459;
+  --md-primary-bg-color: #FFFFFF;
+  --md-accent-fg-color: #4A4459;
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 16px;
+}
+
+.md-typeset pre > code {
+  border-radius: 12px;
+}
