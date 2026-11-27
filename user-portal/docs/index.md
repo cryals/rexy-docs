@@ -4,14 +4,14 @@
 
 R3X is an independent, open-source (`GPL-3.0-only`), cross-platform multi-core VPN and proxy client powered by **Rust** and **Slint** with a native **Material 3 Expressive** interface.
 
-!!! info "Development Status"
-    R3X is currently under active staged development. Wave 1 establishes the workspace foundation, typed connection engine, encrypted storage, authenticated local IPC, and native Slint UI shell. Subscription HTTP importers, concrete network core adapters, and OS platform installers follow in Waves 2–4.
+!!! info "Version 0.1.0 Status (Release Candidate)"
+    R3X includes the full Rust workspace (`r3x-app`, `r3x-daemon`, `r3x` CLI), SQLite + OS keystore persistence, all 19 core adapters with 14 embedded core manifests, Network Doctor, Material 3 Expressive screens, Windows/Linux packaging scripts, and Android `R3xVpnService` + JNI integration. External proxy binaries are installed explicitly via **Core Manager** rather than bundled silently.
 
 ## Core Principles
 
-- **Multi-Core Flexibility:** Unified support planned across Xray-core, sing-box, Mihomo, Hysteria 2, WireGuard, AmneziaWG, NaiveProxy, Mieru, and OpenVPN.
+- **Multi-Core Flexibility:** Unified configuration across Xray-core, sing-box, Mihomo, Hysteria 2, WireGuard, AmneziaWG, NaiveProxy, Mieru, OpenVPN (external CLI), shadowsocks-rust, V2Fly, Juicity, Brook, Tor, and external VPN adapters.
 - **No Telemetry or Ads:** Telemetry is completely disabled by default. No accounts, upsells, or commercial VPN lock-in.
-- **Privacy First:** Credentials stay in your OS secure store (Windows Credential Manager, Linux Secret Service, Android Keystore), and sensitive strings are automatically redacted from logs.
+- **Privacy First:** Credentials stay in your OS secure store (Windows Credential Manager, Linux Secret Service, Android Keystore), and sensitive strings are automatically redacted from logs and support exports.
 
 ## Explore
 

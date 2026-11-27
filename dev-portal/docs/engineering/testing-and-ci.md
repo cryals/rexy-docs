@@ -12,7 +12,13 @@ cargo deny check licenses bans sources
 
 ## Test Layers
 
-- **Unit & Property Tests:** FSM transitions, `RingBuffer` wraparound, `proptest` path sanitization, `r3x-security` archive/redaction/AEAD tests, SQLite migration & corruption recovery tests.
-- **IPC Integration Tests:** Live `IpcServer` / `IpcClient` roundtrips verifying token auth, version mismatch errors, and oversized frame rejection.
-- **Headless UI Smoke Tests:** `i-slint-backend-testing` tests instantiating `MainWindow`, toggling Light/AMOLED themes, verifying navigation, and checking SQLite persistence.
-- **CI Workflows:** `rexy-app/.github/workflows/ci.yml` (Ubuntu 24.04 & Windows 2022) and `rexy-docs/.github/workflows/deploy-docs.yml` + `docs-ci.yml`.
+- **Unit & Property Tests:** FSM transitions, `RingBuffer` wraparound, `proptest` path sanitization & URI parsing, `r3x-security` archive/redaction/AEAD tests, SQLite migration & corruption quarantine recovery.
+- **Core & Diagnostics Tests:** All 14 embedded manifests (`cores_tests`), all 19 `CoreAdapter` config generators, archive install/rollback, real local TCP subprocess handshake, 16-check `NetworkDoctor`, routing presets & DNS leak checks (`diagnostics_tests`).
+- **IPC & Networking Integration Tests:** Live `IpcServer` / `IpcClient` roundtrips (256-bit constant-time token auth, version mismatch errors, 4 MiB frame rejection), transactional proxy rollback & crash recovery (`network_tests`).
+- **Headless UI & CLI Tests:** `i-slint-backend-testing` (`ui_smoke`) verifying onboarding gate, Light/AMOLED themes, EN/RU localization, reduced motion, VLESS SQLite import, routing presets, raw Xray config preview, and encrypted `.r3xbak` backup; plus `r3x` CLI `--json` roundtrips (`cli_tests`).
+- **Fuzz & Criterion Benchmarks:** Four `cargo-fuzz` targets (`fuzz_uri_parser`, `fuzz_import_payload`, `fuzz_redactor`, `fuzz_ipc_frame` under `fuzz/`) and Criterion benchmarks (`cargo bench -p r3x-diagnostics`).
+
+## CI Workflows
+
+- **`rexy-app/.github/workflows/`:** `ci.yml`, `windows.yml`, `linux.yml`, `android.yml`, `integration.yml`, `security.yml`, `benchmarks.yml`, `release.yml`.
+- **`rexy-docs/.github/workflows/`:** `docs-ci.yml` (`mkdocs build --strict`) and `deploy-docs.yml` (unified GitHub Pages deployment).

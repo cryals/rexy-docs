@@ -5,6 +5,6 @@ R3X uses a **Smart Core Selection** engine so you do not have to manage core int
 1. **Per-profile override** (highest priority)
 2. **Per-subscription override**
 3. **Global preferred core**
-4. **Automatic capability matching** (`Verified > Supported > Experimental`)
+4. **Automatic capability matching** (`Verified > Supported > Experimental`, prioritizing universal multi-protocol cores)
 
-Core binaries are described by machine-readable manifests containing exact release sources, licenses, supported platforms/architectures, and SHA-256 checksums. R3X verifies SHA-256 checksums and safe archive paths before executing any downloaded component.
+Fourteen embedded JSON manifests (`resources/core-manifests/*.json`) describe release sources, licenses, supported platforms/architectures, and SHA-256 digests, paired with 19 registered core adapters (`Xray-core`, `sing-box`, `Mihomo`, `Hysteria 2`, `WireGuard`, `AmneziaWG`, `NaiveProxy`, `Mieru`, `OpenVPN`, `shadowsocks-rust`, `V2Fly`, `Juicity`, `Brook`, `Tor`, plus external CLI bridges for `OpenConnect`, `IKEv2`, `SSTP`, `SoftEther`, and `OpenSSH TUN`). R3X validates SHA-256 checksums and safe archive paths before executing any downloaded archive.

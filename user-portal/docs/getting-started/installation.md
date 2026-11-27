@@ -1,29 +1,42 @@
 # Installation
 
-R3X targets **Windows 10/11**, **Linux** (Ubuntu, Debian, Fedora, Arch — X11 & Wayland), and **Android 10+**.
+R3X targets **Windows 10/11** (`x86_64`), **Linux** (Ubuntu, Debian, Fedora, Arch — X11 & Wayland), and **Android 10+** (API 29+, `arm64-v8a` / `x86_64`).
 
-## Building from Source (Wave 1 Preview)
-
-Currently, R3X can be compiled directly from `rexy-app` using Rust `1.100.0`:
+## Portable Packages & Build Scripts
 
 === "Windows"
 
+    Build or extract the portable release archive (`r3x-0.1.0-windows-x86_64-portable.zip`), which includes `r3x-app.exe`, `r3x-daemon.exe`, `r3x.exe` CLI, `core-manifests/`, and `LICENSE.txt`:
+
     ```powershell
-    git clone https://github.com/cryals/rexy-app.git
-    cd rexy-app
-    cargo build --release --locked
-    .\target\release\r3x-app.exe
+    .\packaging\windows\package-portable.ps1 -DistDir dist
+    .\dist\r3x-app.exe
     ```
 
 === "Linux"
 
+    Install Slint desktop build libraries, then build either directly or with the `.deb` / `AppImage` scripts:
+
     ```bash
     sudo apt-get install -y libdbus-1-dev libfontconfig1-dev libfreetype-dev \
       libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libgl1-mesa-dev pkg-config
-    git clone https://github.com/cryals/rexy-app.git
-    cd rexy-app
-    cargo build --release --locked
-    ./target/release/r3x-app
+    ./packaging/linux/build-deb.sh
+    # or:
+    ./packaging/linux/build-appimage.sh
     ```
 
-Prebuilt installers (`.exe`/`.msi`, `.deb`, `.rpm`, `.AppImage`, `.apk`/`.aab`) are scheduled for Wave 4 packaging.
+=== "Android"
+
+    Requires Android SDK (compileSdk `36`, NDK `27.2.12479018`) and Rust `aarch64-linux-android` target:
+
+    ```powershell
+    .\packaging\android\build-android.ps1
+    ```
+
+## Building Workspace Binaries from Source
+
+```powershell
+git clone https://github.com/cryals/rexy-app.git
+cd rexy-app
+cargo build --release --locked -p r3x-app -p r3x-daemon -p r3x-cli
+```
