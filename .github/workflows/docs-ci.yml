@@ -29,7 +29,7 @@ jobs:
           cache-dependency-path: requirements.txt
 
       - name: Install documentation dependencies
-        run: python -m pip install --no-cache-dir -r requirements.txt
+        run: python -m pip install -r requirements.txt
 
       - name: Build both portals strictly
         run: bash scripts/build-all.sh
