@@ -4,8 +4,8 @@
 
 R3X is an independent, open-source (`GPL-3.0-only`), cross-platform multi-core VPN and proxy client powered by **Rust** and **Slint** with a native **Material 3 Expressive** interface.
 
-!!! info "Version 0.1.0 Status (Release Candidate)"
-    R3X includes the full Rust workspace (`r3x-app`, `r3x-daemon`, `r3x` CLI), SQLite + OS keystore persistence, all 19 core adapters with 14 embedded core manifests, Network Doctor, Material 3 Expressive screens, Windows/Linux packaging scripts, and Android `R3xVpnService` + JNI integration. External proxy binaries are installed explicitly via **Core Manager** rather than bundled silently.
+!!! info "Version 1.2.0 Release Status"
+    R3X `v1.2.0` ships the full Rust workspace (`r3x-app`, `r3x-daemon`, `r3x` CLI), SQLite + OS keystore persistence, all 19 core adapters with 14 embedded core manifests, bundled offline cores (`Xray-core` + `sing-box` across Windows, Linux, and Android, plus `libtun2socks.so` on Android), key-based localization (`English`, `Русский`, `Українська`, `Беларуская`, `Қазақша` + custom JSON overrides), Network Doctor, refreshed Material 3 Expressive Desktop & Mobile layouts, and hardware-verified Android `R3xVpnService` `TUN` routing.
 
 ## Core Principles
 

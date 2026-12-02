@@ -6,7 +6,7 @@ R3X targets **Windows 10/11** (`x86_64`), **Linux** (Ubuntu, Debian, Fedora, Arc
 
 === "Windows"
 
-    Build or extract the portable release archive (`r3x-0.1.0-windows-x86_64-portable.zip`), which includes `r3x-app.exe`, `r3x-daemon.exe`, `r3x.exe` CLI, `core-manifests/`, and `LICENSE.txt`:
+    Build or extract the portable release archive (`r3x-1.2.0-windows-x86_64-portable.zip`), which bundles `r3x-app.exe`, `r3x-daemon.exe`, `r3x.exe` CLI, `cores/{xray.exe,sing-box.exe}`, `core-manifests/`, and `LICENSE.txt`:
 
     ```powershell
     .\packaging\windows\package-portable.ps1 -DistDir dist
